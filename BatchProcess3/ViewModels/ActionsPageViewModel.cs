@@ -1,12 +1,13 @@
 ﻿using System.Collections.ObjectModel;
 using BatchProcess3.Data;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
 namespace BatchProcess3.ViewModels;
 
 public partial class ActionsPageViewModel() : PageViewModel(ApplicationPageNames.Actions)
 {
-    private ObservableCollection<ActionsPrintViewModel> _printList;
+    [ObservableProperty] private ObservableCollection<ActionsPrintViewModel> _printList;
 
     [RelayCommand]
     public void RefreshActionsPage(ActionsTabNames tabName)
@@ -18,9 +19,9 @@ public partial class ActionsPageViewModel() : PageViewModel(ApplicationPageNames
     }
 
     [RelayCommand]
-    public void FetchPrintList()
+    private void FetchPrintList()
     {
-        _printList =
+        PrintList =
         [
             new ActionsPrintViewModel()
             {
@@ -38,5 +39,10 @@ public partial class ActionsPageViewModel() : PageViewModel(ApplicationPageNames
                 JobName = "print on drawings3"
             }
         ];
+    }
+
+    protected override void OnDesignTimeConstructor()
+    {
+        FetchPrintList();
     }
 }

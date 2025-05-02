@@ -14,22 +14,25 @@ public partial class ActionsPageView : UserControl
         InitializeComponent();
     }
 
-    private void SelectingItemsControl_OnSelectionChanged(object? sender, SelectionChangedEventArgs e) => OnTabChanged();
+    private void SelectingItemsControl_OnSelectionChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        if (Equals(e.Source, ActionsTabControl)) OnTabChanged();
+    }
 
     private void OnTabChanged()
     {
         var selectedPage = (ActionsTabControl?.SelectedItem as TabItem)?.Content as Control;
 
         if (selectedPage == null) return;
-        
+
         var actionTabName = selectedPage switch
         {
             ActionsPrintView => ActionsTabNames.Print,
             _ => ActionsTabNames.Unknown
         };
-        
+
         var viewModel = selectedPage!.DataContext as ActionsPageViewModel;
-        
+
         viewModel?.RefreshActionsPage(actionTabName);
     }
 
