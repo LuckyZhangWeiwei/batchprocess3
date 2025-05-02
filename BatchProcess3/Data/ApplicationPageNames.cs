@@ -2,8 +2,8 @@
 
 public enum ApplicationPageNames
 {
-    Unknown,
-    Home,
+    Unknown = 0,
+    Home = 1,
     Process,
     Macros,
     Actions,

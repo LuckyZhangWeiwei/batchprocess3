@@ -8,10 +8,8 @@ public partial class SettingsPageViewModel : PageViewModel
 {
     [ObservableProperty] private List<string> _locationPaths;
 
-    public SettingsPageViewModel()
+    public SettingsPageViewModel() : base(ApplicationPageNames.Settings)
     {
-        PageName = ApplicationPageNames.Settings;
-
         LocationPaths = ["LocationPaths1", "LocationPaths2", "LocationPaths3"];
     }
 }

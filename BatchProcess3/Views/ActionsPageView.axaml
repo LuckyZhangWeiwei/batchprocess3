@@ -6,6 +6,7 @@
              Background="{DynamicResource PrimaryBackground}"
              Foreground="{DynamicResource PrimaryForeground}"
              xmlns:vm="clr-namespace:BatchProcess3.ViewModels"
+             xmlns:local="clr-namespace:BatchProcess3.Views"
              x:DataType="vm:ActionsPageViewModel"
              x:Class="BatchProcess3.Views.ActionsPageView">
     <Design.DataContext>
@@ -23,9 +24,10 @@
                 </StackPanel>
             </Grid>
             <Border Grid.Row="1" Padding="25">
-                <TabControl Grid.Row="1">
+                <TabControl Grid.Row="1" Name="ActionsTabControl"
+                            SelectionChanged="SelectingItemsControl_OnSelectionChanged">
                     <TabItem Header="Print" IsSelected="True">
-                        <TextBlock>tab1</TextBlock>
+                        <local:ActionsPrintView />
                     </TabItem>
                     <TabItem Header="Custom Properties">
                         <TextBlock>tab2</TextBlock>

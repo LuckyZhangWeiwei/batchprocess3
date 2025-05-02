@@ -1,12 +1,42 @@
-﻿using BatchProcess3.Data;
+﻿using System.Collections.ObjectModel;
+using BatchProcess3.Data;
+using CommunityToolkit.Mvvm.Input;
 
 namespace BatchProcess3.ViewModels;
 
-public partial class ActionsPageViewModel : PageViewModel
+public partial class ActionsPageViewModel() : PageViewModel(ApplicationPageNames.Actions)
 {
-    public ActionsPageViewModel()
+    private ObservableCollection<ActionsPrintViewModel> _printList;
+
+    [RelayCommand]
+    public void RefreshActionsPage(ActionsTabNames tabName)
     {
-        PageName = ApplicationPageNames.Actions;
+        switch (tabName)
+        {
+            case ActionsTabNames.Print: FetchPrintList(); break;
+        }
     }
-    public string Test { get; set; } = ApplicationPageNames.Actions.ToString();
+
+    [RelayCommand]
+    public void FetchPrintList()
+    {
+        _printList =
+        [
+            new ActionsPrintViewModel()
+            {
+                Id = "1",
+                JobName = "print on drawings"
+            },
+            new ActionsPrintViewModel()
+            {
+                Id = "2",
+                JobName = "print on drawings2"
+            },
+            new ActionsPrintViewModel()
+            {
+                Id = "3",
+                JobName = "print on drawings3"
+            }
+        ];
+    }
 }

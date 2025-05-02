@@ -2,11 +2,7 @@
 
 namespace BatchProcess3.ViewModels;
 
-public partial class ReporterPageViewModel : PageViewModel
+public partial class ReporterPageViewModel() : PageViewModel(ApplicationPageNames.Reporter)
 {
-    public ReporterPageViewModel()
-    {
-        PageName = ApplicationPageNames.Reporter;
-    }
     public string Test { get; set; } = ApplicationPageNames.Reporter.ToString();
 }
