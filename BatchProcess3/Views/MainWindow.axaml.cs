@@ -1,6 +1,6 @@
 ﻿using Avalonia.Controls;
 
-namespace BatchProcess3;
+namespace BatchProcess3.Views;
 
 public partial class MainWindow : Window
 {

@@ -51,7 +51,7 @@ public partial class App : Application
 
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            desktop.MainWindow = new MainView()
+            desktop.MainWindow = new MainWindow()
             {
                 DataContext  = services.GetRequiredService<MainViewModel>()
             };

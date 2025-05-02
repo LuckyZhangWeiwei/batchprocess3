@@ -4,17 +4,15 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BatchProcess3.Views"
         xmlns:vm="clr-namespace:BatchProcess3.ViewModels"
-        xmlns:batchProcess3="clr-namespace:BatchProcess3"
         mc:Ignorable="d" d:DesignWidth="1400" d:DesignHeight="800"
         Width="1400" Height="800"
         MinWidth="1400" MinHeight="800"
         WindowStartupLocation="CenterScreen"
-        x:Class="BatchProcess3.MainWindow"
+        x:Class="BatchProcess3.Views.MainWindow"
         Title="BatchProcess3">
 
     <Design.DataContext>
         <vm:MainViewModel></vm:MainViewModel>
     </Design.DataContext>
-
-    <batchProcess3:MainView />
+    <local:MainView />
 </Window>

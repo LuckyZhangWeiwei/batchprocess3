@@ -1,0 +1,13 @@
+-O0
+-sUSE_WEBGL2=1 -sMAX_WEBGL_VERSION=2 -lGL
+-g
+-v
+-fwasm-exceptions
+-DDISABLE_PERFTRACING_LISTEN_PORTS=1
+-DLINK_ICALLS=1
+-DGEN_PINVOKE=1
+-emit-llvm
+"-ID:\dotnet\WPF\Avalonia BatchProcess\Source\BatchProcess3.Browser\obj\Debug\net9.0-browser\wasm\for-build"
+"-IC:\Program Files\dotnet\packs\Microsoft.NETCore.App.Runtime.Mono.browser-wasm\9.0.0-rc.1.24431.7\runtimes\browser-wasm\native\include\mono-2.0"
+"-IC:\Program Files\dotnet\packs\Microsoft.NETCore.App.Runtime.Mono.browser-wasm\9.0.0-rc.1.24431.7\runtimes\browser-wasm\native\include\wasm"
+-g
