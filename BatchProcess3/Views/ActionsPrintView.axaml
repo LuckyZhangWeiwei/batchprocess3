@@ -20,11 +20,26 @@
                 <ListBox.ItemTemplate>
                     <DataTemplate x:DataType="vm:ActionsPrintViewModel">
                         <Grid ColumnDefinitions="*, Auto">
-                            <Label Content="{Binding JobName}" Margin="0, -4" Padding="0"></Label>
+                            <Label Content="{Binding JobName}" Margin="0, -4" Padding="0" VerticalAlignment="Center" />
+                            <Button
+                                Grid.Column="1"
+                                Classes="smaller alert"
+                                Margin="0 0 0 -4"
+                                VerticalAlignment="Center"
+                                IsVisible="{Binding IsSelected}"
+                                Command="{Binding $parent[ListBox].((vm:ActionsPageViewModel)DataContext).DeletePrintItemCommand}"
+                                CommandParameter="{Binding Id}"
+                                >
+                                <Label Classes="icon-only icon-outline" Content="&#xe4a6;"></Label>
+                            </Button>
                         </Grid>
                     </DataTemplate>
-
                 </ListBox.ItemTemplate>
+                <ListBox.Styles>
+                    <Style Selector="ListBoxItem" x:DataType="vm:ActionsPrintViewModel">
+                        <Setter Property="IsSelected" Value="{Binding IsSelected}"></Setter>
+                    </Style>
+                </ListBox.Styles>
             </ListBox>
         </Grid>
     </Grid>

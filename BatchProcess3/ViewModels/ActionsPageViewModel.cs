@@ -2,12 +2,13 @@
 using BatchProcess3.Data;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using System.Linq;
 
 namespace BatchProcess3.ViewModels;
 
 public partial class ActionsPageViewModel() : PageViewModel(ApplicationPageNames.Actions)
 {
-    [ObservableProperty] private ObservableCollection<ActionsPrintViewModel> _printList;
+    [ObservableProperty] private ObservableCollection<ActionsPrintViewModel> _printList = [];
 
     [RelayCommand]
     public void RefreshActionsPage(ActionsTabNames tabName)
@@ -45,4 +46,13 @@ public partial class ActionsPageViewModel() : PageViewModel(ApplicationPageNames
     {
         FetchPrintList();
     }
+
+    [RelayCommand]
+    public void DeletePrintItem(string id)
+    {
+        if (PrintList.Count(x => x.Id == id) != 1) return;
+
+        PrintList.Remove(_printList.Single(x => x.Id == id));
+    }
+    
 }
