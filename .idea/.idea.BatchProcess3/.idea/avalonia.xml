@@ -4,7 +4,12 @@
     <option name="projectPerEditor">
       <map>
         <entry key="BatchProcess3/App.axaml" value="BatchProcess3.Desktop/BatchProcess3.Desktop.csproj" />
+        <entry key="BatchProcess3/Controls/CheckBox.axaml" value="BatchProcess3.Desktop/BatchProcess3.Desktop.csproj" />
+        <entry key="BatchProcess3/Controls/ToggleButton.axaml" value="BatchProcess3.Desktop/BatchProcess3.Desktop.csproj" />
+        <entry key="BatchProcess3/Styles/Buttons.axaml" value="BatchProcess3.Desktop/BatchProcess3.Desktop.csproj" />
+        <entry key="BatchProcess3/Styles/Labels.axaml" value="BatchProcess3.Desktop/BatchProcess3.Desktop.csproj" />
         <entry key="BatchProcess3/Styles/TextBlock.axaml" value="BatchProcess3.Desktop/BatchProcess3.Desktop.csproj" />
+        <entry key="BatchProcess3/Styles/TextBox.axaml" value="BatchProcess3.Desktop/BatchProcess3.Desktop.csproj" />
         <entry key="BatchProcess3/Views/ActionsPageView.axaml" value="BatchProcess3.Desktop/BatchProcess3.Desktop.csproj" />
         <entry key="BatchProcess3/Views/ActionsPrintView.axaml" value="BatchProcess3.Desktop/BatchProcess3.Desktop.csproj" />
         <entry key="BatchProcess3/Views/AvaloniaPrintView.axaml" value="BatchProcess3.Desktop/BatchProcess3.Desktop.csproj" />

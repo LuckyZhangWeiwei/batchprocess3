@@ -24,8 +24,10 @@
                 </StackPanel>
             </Grid>
             <Border Grid.Row="1" Padding="25">
-                <TabControl Grid.Row="1" Name="ActionsTabControl"
-                            SelectionChanged="SelectingItemsControl_OnSelectionChanged">
+                <TabControl Grid.Row="1" 
+                            Name="ActionsTabControl"
+                            SelectionChanged="SelectingItemsControl_OnSelectionChanged"
+                            Padding="0 15 0 0">
                     <TabItem Header="Print" IsSelected="True">
                         <local:ActionsPrintView />
                     </TabItem>
