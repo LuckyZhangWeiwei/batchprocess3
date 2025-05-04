@@ -1,10 +1,82 @@
-﻿<Styles xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    x:ClassModifier="internal">
     <Design.PreviewWith>
-        <Border Padding="20">
-            <!-- Add Controls for Previewer Here -->
+        <Border Padding="20" Background="{DynamicResource PrimaryBackground}" Width="600">
+            <Grid ColumnDefinitions="*,*">
+                <StackPanel Spacing="10">
+                    <StackPanel Orientation="Horizontal">
+                        <ToggleButton />
+                        <CheckBox Margin="-15 0 0 0" />
+                    </StackPanel>
+                    <ToggleButton IsChecked="True" />
+                    <ToggleButton>Unchecked</ToggleButton>
+                    <ToggleButton IsChecked="True">Checked</ToggleButton>
+                    <ToggleButton IsThreeState="True" IsChecked="{x:Null}">Indeterminate</ToggleButton>
+                    <ToggleButton Width="120">Checkbox should wrap its text</ToggleButton>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Spacing="10">
+                    <ToggleButton IsEnabled="False" />
+                    <ToggleButton IsEnabled="False" IsChecked="True" />
+                    <ToggleButton IsEnabled="False">Unchecked</ToggleButton>
+                    <ToggleButton IsEnabled="False" IsChecked="True">Checked</ToggleButton>
+                    <ToggleButton IsEnabled="False" IsThreeState="True" IsChecked="{x:Null}">Indeterminate</ToggleButton>
+                    <ToggleButton IsEnabled="False" Width="120">Checkbox should wrap its text</ToggleButton>
+                </StackPanel>
+            </Grid>
         </Border>
     </Design.PreviewWith>
 
-    <!-- Add Styles Here -->
-</Styles>
+    <ControlTheme x:Key="{x:Type ToggleButton}" TargetType="ToggleButton">
+        <Setter Property="Padding" Value="{DynamicResource ButtonPadding}" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="RenderTransform" Value="none" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <TransformOperationsTransition Property="RenderTransform" Duration="0:0:.075" />
+            </Transitions>
+        </Setter>
+
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid ColumnDefinitions="Auto, 10, *">
+                    <Border
+                        x:Name="PART_ToggleButton"
+                        Padding="3"
+                        Margin="5"
+                        BorderThickness="2"
+                        BorderBrush="{DynamicResource HoverGradient}"
+                        CornerRadius="6"
+                        VerticalAlignment="Top">
+                        <Border Width="10" Height="10" Margin="0 0 20 0"
+                                Background="{DynamicResource PrimaryForeground}" CornerRadius="7" />
+                    </Border>
+                    <TextBlock Grid.Column="2"
+                               FontWeight="Normal"
+                               FontSize="16"
+                               Margin="-5 0 0 0"
+                               VerticalAlignment="Center"
+                               Foreground="{DynamicResource PrimaryForeground}"
+                               Text="{TemplateBinding Content}"
+                               Background="Transparent"
+                               TextWrapping="Wrap" />
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+        <!-- default style -->
+        <Style Selector="^">
+        </Style>
+        <!-- unchecked style -->
+        <Style Selector="^:not(:checked) /template/ Border#PART_ToggleButton">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <!-- checked style -->
+        <Style Selector="^:checked /template/ Border#PART_ToggleButton">
+            <Setter Property="Background" Value="{DynamicResource HoverGradient}" />
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>
