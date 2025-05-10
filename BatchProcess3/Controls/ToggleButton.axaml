@@ -48,7 +48,7 @@
                         Padding="3"
                         Margin="5"
                         BorderThickness="2"
-                        BorderBrush="{DynamicResource HoverGradient}"
+                        BorderBrush="{DynamicResource ActiveGradient}"
                         CornerRadius="6"
                         VerticalAlignment="Top">
                         <!-- white ball -->
@@ -73,34 +73,31 @@
                 </Grid>
             </ControlTemplate>
         </Setter>
-        <!-- default style -->
-        <Style Selector="^">
-        </Style>
         <!-- unchecked style -->
         <Style Selector="^:not(:checked) /template/ Border#PART_ToggleButton">
             <Setter Property="Background" Value="Transparent" />
             <Style Selector="^ Border">
-                <Setter Property="Opacity" Value="0.7"></Setter>
+                <Setter Property="Opacity" Value="0.7" />
+            </Style>
+        </Style>
+        <!-- indeterminate style -->
+        <Style Selector="^:indeterminate /template/Border#PART_ToggleButton">
+            <Setter Property="Background" Value="{DynamicResource PrimaryHoverBackground}" />
+            <Style Selector="^ Border">
+                <Setter Property="Margin" Value="10 0 10 0"></Setter>
             </Style>
         </Style>
         <!-- checked style -->
         <Style Selector="^:checked /template/ Border#PART_ToggleButton">
             <Setter Property="Background" Value="{DynamicResource HoverGradient}" />
             <Style Selector="^ Border">
-                <Setter Property="Margin" Value="20 0 0 0"></Setter>
+                <Setter Property="Margin" Value="20 0 0 0" />
             </Style>
         </Style>
         <!-- On Hover style -->
         <Style Selector="^:pointerover /template/ Border#PART_ToggleButton">
             <Setter Property="BorderBrush" Value="{DynamicResource HoverGradient}" />
         </Style>
-        <!-- <Style Selector="^:pointerover:checked /template/ Border#PART_ToggleButton"> -->
-        <!--     <Setter Property="Background" Value="{DynamicResource HoverGradient}" /> -->
-        <!-- </Style> -->
-        <!-- <Style Selector="^:pointerover:indeterminate /template/ Border#PART_ToggleButton"> -->
-        <!--     <Setter Property="Background" Value="{DynamicResource HoverGradient}" /> -->
-        <!-- </Style> -->
-
         <Style Selector="^:disabled">
             <Style Selector="^ /template/ Border#PART_ToggleButton">
                 <Setter Property="BorderBrush" Value="{DynamicResource PrimaryHoverBackground}" />
@@ -108,6 +105,10 @@
                 <Style Selector="^ Border">
                     <Setter Property="Background" Value="{DynamicResource PrimaryHoverBackground}" />
                 </Style>
+            </Style>
+            <Style Selector="^ /template/ TextBlock">
+                <Setter Property="Foreground" Value="{DynamicResource PrimaryHoverBackground}" />
+                <Setter Property="FontWeight" Value="Bold"></Setter>
             </Style>
         </Style>
         <Style Selector="^:disabled:checked">

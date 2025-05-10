@@ -19,7 +19,7 @@
     <Style Selector="ListBox">
         <Setter Property="Background" Value="{DynamicResource PrimaryBackgroundGradient}" />
         <Setter Property="BorderBrush" Value="{DynamicResource PrimaryForeground}" />
-        <Setter Property="BorderThickness" Value="3" />
+        <Setter Property="BorderThickness" Value="{DynamicResource PrimaryBorderThickness}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryForeground}" />
     </Style>
     <Style Selector="ListBox:pointerover">

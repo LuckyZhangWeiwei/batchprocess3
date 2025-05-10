@@ -3,7 +3,6 @@ using BatchProcess3.Data;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Linq;
-using BatchProcess3.Views;
 
 namespace BatchProcess3.ViewModels;
 
