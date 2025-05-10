@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BatchProcess3.Desktop")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2d42db31368e5e345de4ec3704cbde151d5052e1")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a9912634414780f7c47e291fa0e99a1d5f88725c")]
 [assembly: System.Reflection.AssemblyProductAttribute("BatchProcess3.Desktop")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BatchProcess3.Desktop")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -10,7 +10,7 @@ public partial class ActionsPageViewModel() : PageViewModel(ApplicationPageNames
 {
     [ObservableProperty] private ObservableCollection<ActionsPrintViewModel> _printList = [];
 
-    [ObservableProperty] private ActionsPrintViewModel _selectedPrintListItem;
+    [ObservableProperty] private ActionsPrintViewModel? _selectedPrintListItem;
 
     [RelayCommand]
     public void RefreshActionsPage(ActionsTabNames tabName)
@@ -53,10 +53,22 @@ public partial class ActionsPageViewModel() : PageViewModel(ApplicationPageNames
     }
 
     [RelayCommand]
-    public void DeletePrintItem(string id)
+    private void DeletePrintItem(string id)
     {
         if (PrintList.Count(x => x.Id == id) != 1) return;
 
-        PrintList.Remove(_printList.Single(x => x.Id == id));
+        PrintList.Remove(PrintList.Single(x => x.Id == id));
+    }
+
+    [RelayCommand]
+    private void AddPrintItem()
+    {
+        var newItem = new ActionsPrintViewModel
+        {
+            JobName = "New Job",
+            IsSelected = true,
+            IsNewItem = true
+        };
+        PrintList.Add(newItem);
     }
 }

@@ -1,6 +1,7 @@
 ﻿using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
+using BatchProcess3.ViewModels;
 
 namespace BatchProcess3.Views;
 
@@ -10,5 +11,13 @@ public partial class ActionsPrintView : UserControl
     {
         InitializeComponent();
     }
-    
+
+    private void SelectingItemsControl_OnSelectionChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        if (e.AddedItems?[0] is ActionsPrintViewModel viewModel && viewModel.IsNewItem)
+        {
+            JobNameTextBox.SelectAll();
+            JobNameTextBox.Focus();
+        }
+    }
 }
