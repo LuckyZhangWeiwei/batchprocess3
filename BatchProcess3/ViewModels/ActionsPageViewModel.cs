@@ -8,11 +8,19 @@ namespace BatchProcess3.ViewModels;
 
 public partial class ActionsPageViewModel() : PageViewModel(ApplicationPageNames.Actions)
 {
+    
+    PrinterProfileViewModel defaultPrinterProfile = new()
+    {
+        Name = "(default)",
+        Description = "Use all default settings",
+        Copies = 1,
+    };
+    
     [ObservableProperty] private ObservableCollection<ActionsPrintViewModel> _printList = [];
 
     [ObservableProperty] private ActionsPrintViewModel? _selectedPrintListItem;
 
-    [ObservableProperty] private ObservableCollection<ActionsPrinterProfileViewModel> _printerProfiles = [];
+    [ObservableProperty] private ObservableCollection<PrinterProfileViewModel> _printerProfiles = [];
 
     [RelayCommand]
     public void RefreshActionsPage(ActionsTabNames tabName)
@@ -26,6 +34,7 @@ public partial class ActionsPageViewModel() : PageViewModel(ApplicationPageNames
     [RelayCommand]
     private void FetchPrintActionsData()
     {
+       
         PrintList =
         [
             new ActionsPrintViewModel()
@@ -34,34 +43,38 @@ public partial class ActionsPageViewModel() : PageViewModel(ApplicationPageNames
                 PrintDrawingRange = "0, 5, 7-8", PrintDrawings = true,
                 DrawingExclusionList =
                     $"Some item 1{System.Environment.NewLine}Some item 2{System.Environment.NewLine}Some item 3",
-                PrinterProfileId = "1"
+                PrinterProfileId = "1",
+                PrinterProfile = defaultPrinterProfile
             },
             new ActionsPrintViewModel
             {
                 Id = "2", JobName = "Print All Drawings Scale To Fit",
-                Description = "Prints drawing scaled to fit the paper", PrintDrawings = true, PrinterProfileId = "2"
+                Description = "Prints drawing scaled to fit the paper", PrintDrawings = true, PrinterProfileId = "2",
+                PrinterProfile = defaultPrinterProfile
             },
             new ActionsPrintViewModel
             {
                 Id = "3", JobName = "Print 3D Models A3", Description = "Prints models as 3D visuals",
-                PrintModels = true, PrinterProfileId = "3"
+                PrintModels = true, PrinterProfileId = "3",
+                PrinterProfile = defaultPrinterProfile
             },
         ];
         PrinterProfiles =
         [
-            new ActionsPrinterProfileViewModel
+            defaultPrinterProfile,
+            new PrinterProfileViewModel
             {
                 Name = "Print Landscape",
                 Description = "Prints all files in Landscape mode, 3 copies",
                 Copies = 3,
             },
-            new ActionsPrinterProfileViewModel
+            new PrinterProfileViewModel
             {
                 Name = "Print Portrait",
                 Description = "Prints all files in Portrait mode, 1 copies",
                 Copies = 1,
             },
-            new ActionsPrinterProfileViewModel
+            new PrinterProfileViewModel
             {
                 Name = "B&W A3",
                 Description = "Make all A3 prints black and white",
@@ -90,7 +103,8 @@ public partial class ActionsPageViewModel() : PageViewModel(ApplicationPageNames
         {
             JobName = "New Job",
             IsSelected = true,
-            IsNewItem = true
+            IsNewItem = true,
+            PrinterProfile = defaultPrinterProfile
         };
         PrintList.Add(newItem);
     }

@@ -3,7 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace BatchProcess3.ViewModels;
 
-public partial class ActionsPrinterProfileViewModel: ViewModelBase
+public partial class PrinterProfileViewModel: ViewModelBase
 {
     [ObservableProperty]
     private string _id;

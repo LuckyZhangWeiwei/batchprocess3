@@ -55,5 +55,5 @@ public partial class ActionsPrintViewModel : ViewModelBase
     public new bool HasChanged => IsNewItem || (SavedState != "" && SavedState != JsonSerializer.Serialize(this));
 
     [ObservableProperty]
-    private ActionsPrinterProfileViewModel? _actionsPrinterProfile;
+    private PrinterProfileViewModel _PrinterProfile;
 }
