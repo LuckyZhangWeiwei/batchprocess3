@@ -53,7 +53,7 @@ public partial class App : Application
         {
             desktop.MainWindow = new MainWindow()
             {
-                DataContext  = services.GetRequiredService<MainViewModel>()
+                DataContext  = new MyViewModel2() //services.GetRequiredService<MainViewModel>()
             };
         }
         else if (ApplicationLifetime is ISingleViewApplicationLifetime singleViewPlatform)

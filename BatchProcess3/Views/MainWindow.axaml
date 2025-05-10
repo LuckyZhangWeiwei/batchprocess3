@@ -9,10 +9,18 @@
         MinWidth="1400" MinHeight="800"
         WindowStartupLocation="CenterScreen"
         x:Class="BatchProcess3.Views.MainWindow"
+        x:DataType="vm:MyViewModel2"
         Title="BatchProcess3">
 
     <Design.DataContext>
-        <vm:MainViewModel></vm:MainViewModel>
+        <!-- <vm:MainViewModel></vm:MainViewModel> -->
+        <vm:MyViewModel2></vm:MyViewModel2>
     </Design.DataContext>
-    <local:MainView />
+    <!-- <local:MainView /> -->
+
+    <StackPanel>
+        <Label Content="{Binding MyString}" />
+        <ItemsControl ItemsSource="{Binding MyStringList}" />
+        <ItemsControl ItemsSource="{Binding MyStringList2}" />
+    </StackPanel>
 </Window>
