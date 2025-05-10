@@ -12,17 +12,19 @@ public partial class ActionsPageViewModel() : PageViewModel(ApplicationPageNames
 
     [ObservableProperty] private ActionsPrintViewModel? _selectedPrintListItem;
 
+    [ObservableProperty] private ObservableCollection<ActionsPrinterProfileViewModel> _printerProfiles = [];
+
     [RelayCommand]
     public void RefreshActionsPage(ActionsTabNames tabName)
     {
         switch (tabName)
         {
-            case ActionsTabNames.Print: FetchPrintList(); break;
+            case ActionsTabNames.Print: FetchPrintActionsData(); break;
         }
     }
 
     [RelayCommand]
-    private void FetchPrintList()
+    private void FetchPrintActionsData()
     {
         PrintList =
         [
@@ -45,11 +47,32 @@ public partial class ActionsPageViewModel() : PageViewModel(ApplicationPageNames
                 PrintModels = true, PrinterProfileId = "3"
             },
         ];
+        PrinterProfiles =
+        [
+            new ActionsPrinterProfileViewModel
+            {
+                Name = "Print Landscape",
+                Description = "Prints all files in Landscape mode, 3 copies",
+                Copies = 3,
+            },
+            new ActionsPrinterProfileViewModel
+            {
+                Name = "Print Portrait",
+                Description = "Prints all files in Portrait mode, 1 copies",
+                Copies = 1,
+            },
+            new ActionsPrinterProfileViewModel
+            {
+                Name = "B&W A3",
+                Description = "Make all A3 prints black and white",
+                Copies = 5,
+            }
+        ];
     }
 
     protected override void OnDesignTimeConstructor()
     {
-        FetchPrintList();
+        FetchPrintActionsData();
     }
 
     [RelayCommand]

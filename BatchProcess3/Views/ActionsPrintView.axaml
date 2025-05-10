@@ -20,13 +20,13 @@
                 TextWrapping="Wrap"
                 Text="Print actions can be used to print drawings or models to specific printers with specific settings"
                 Margin="0 -10 0 0" />
-            <Button 
-                Grid.Row="4" 
-                Classes="small outline" 
-                Content="New Print Action" 
+            <Button
+                Grid.Row="4"
+                Classes="small outline"
+                Content="New Print Action"
                 HorizontalAlignment="Stretch"
                 HorizontalContentAlignment="Center"
-                Command="{Binding AddPrintItemCommand}"/>
+                Command="{Binding AddPrintItemCommand}" />
             <ListBox
                 Grid.Row="6"
                 SelectionChanged="SelectingItemsControl_OnSelectionChanged"
@@ -61,10 +61,10 @@
             </ListBox>
         </Grid>
         <!-- general settings column -->
-        <StackPanel Grid.Column="2" Spacing="10">
+        <Grid Grid.Column="2" RowDefinitions="Auto, 10, Auto, 10, Auto, 10, Auto, 10, Auto, 10, *">
             <Label Classes="h2" Content="General Settings" />
-            <TextBlock Text="Set the main properties of the print job" Margin="0 -10 0 0" />
-            <Grid ColumnDefinitions="140, 15, *" RowDefinitions="Auto, 15, Auto, 15, Auto">
+            <TextBlock Grid.Row="2" Text="Set the main properties of the print job" Margin="0 -10 0 0" />
+            <Grid Grid.Row="4" ColumnDefinitions="140, 15, *" RowDefinitions="Auto, 15, Auto, 15, Auto">
                 <Label
                     Content="Job Name"
                     VerticalAlignment="Center" />
@@ -89,7 +89,10 @@
                     <CheckBox Content="Drawings" IsChecked="{Binding SelectedPrintListItem.PrintDrawings}" />
                 </StackPanel>
             </Grid>
-        </StackPanel>
+            <Label Grid.Row="6" Classes="h2" Content="Printer Settings" />
+            <TextBlock Grid.Row="8" Text="Selects the profiles to use for page size" Margin="0 -10 0 10" />
+            <ListBox Grid.Row="10"></ListBox>
+        </Grid>
         <!-- drawings column -->
         <StackPanel Grid.Column="4" Spacing="10">
             <Label Classes="h2" Content="Drawings" />
