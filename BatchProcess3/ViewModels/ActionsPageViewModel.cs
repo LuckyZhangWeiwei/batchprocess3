@@ -81,6 +81,19 @@ public partial class ActionsPageViewModel() : PageViewModel(ApplicationPageNames
                 Copies = 5,
             }
         ];
+        
+        // Update PrintListHasItems when collection changes
+        // PrintList.CollectionChanged += (_, _) => OnPropertyChanged(nameof(PrintListHasItems));
+
+        if (PrintList.Count > 0)
+        {
+            // Select first item
+            // SelectedPrintListItemId = PrintList.First().Id;
+            
+            // Store last fetched database save states
+            foreach (var printItem in PrintList)
+                printItem.SetSavedState();
+        }
     }
 
     protected override void OnDesignTimeConstructor()

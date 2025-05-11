@@ -6,7 +6,7 @@ namespace BatchProcess3.ViewModels;
 
 public class ViewModelBase : ObservableObject
 {
-    private JsonSerializerOptions _jsonOptions = new JsonSerializerOptions
+    private JsonSerializerOptions _jsonOptions = new()
     {
         IgnoreReadOnlyFields = true,
         IgnoreReadOnlyProperties = true,
@@ -17,7 +17,8 @@ public class ViewModelBase : ObservableObject
     [property: JsonIgnore] public string SavedState = "";
 
     [JsonIgnore]
-    public virtual bool HasChanged => SavedState != "" && SavedState != JsonSerializer.Serialize(this, _jsonOptions);
+    // public virtual bool HasChanged => SavedState != "" && SavedState != JsonSerializer.Serialize(this, _jsonOptions);
+    public virtual bool HasChanged => SavedState != "" && SavedState != JsonSerializer.Serialize(this);
 
     public void SetSavedState()
     {
@@ -26,7 +27,8 @@ public class ViewModelBase : ObservableObject
         OnPropertyChanged(nameof(HasChanged));
     }
 
-    public string GetState() => JsonSerializer.Serialize(this, GetType().DeclaringType ?? GetType(), _jsonOptions);
+    // public string GetState() => JsonSerializer.Serialize(this, GetType().DeclaringType ?? GetType(), _jsonOptions);
+    public string GetState() => JsonSerializer.Serialize(this, GetType().DeclaringType ?? GetType());
 
     public void RestoreState(string? stateToRestore = null)
     {
