@@ -6,6 +6,9 @@ namespace BatchProcess3.ViewModels;
 
 public partial class ActionsPrintViewModel : ViewModelBase
 {
+    [JsonIgnore]
+    private string _saveState = "";
+    
     [ObservableProperty] [NotifyPropertyChangedFor(nameof(HasChanged))]
     private string _id = "";
 
@@ -42,17 +45,15 @@ public partial class ActionsPrintViewModel : ViewModelBase
 
     [ObservableProperty] [NotifyPropertyChangedFor(nameof(HasChanged))]
     private string _printerProfileId = "";
+   
+    [ObservableProperty] private PrinterProfileViewModel _printerProfile = new();
 
     [JsonIgnore]
-    // public new bool HasChanged => IsNewItem || (SavedState != "" && SavedState != JsonSerializer.Serialize(this));
-    public new bool HasChanged
+    public bool HasChanged => _saveState != JsonSerializer.Serialize(this);
+
+    public void SetSavedState()
     {
-        get
-        {
-            var currentTemp = JsonSerializer.Serialize(this);
-            return  IsNewItem || (SavedState != "" && SavedState != currentTemp);
-        }
+        _saveState = JsonSerializer.Serialize(this);
+        OnPropertyChanged(nameof(HasChanged));
     }
-    
-    [ObservableProperty] private PrinterProfileViewModel _printerProfile = new();
 }
