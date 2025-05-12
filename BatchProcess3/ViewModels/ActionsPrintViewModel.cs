@@ -6,16 +6,15 @@ namespace BatchProcess3.ViewModels;
 
 public partial class ActionsPrintViewModel : ViewModelBase
 {
-    [JsonIgnore]
-    private string _saveState = "";
-    
+    [property: JsonIgnore] private string _saveState = "";
+
     [ObservableProperty] [NotifyPropertyChangedFor(nameof(HasChanged))]
     private string _id = "";
 
     [ObservableProperty] [NotifyPropertyChangedFor(nameof(HasChanged))]
     private string _jobName = "";
 
-    [ObservableProperty] [NotifyPropertyChangedFor(nameof(HasChanged))]
+    [ObservableProperty] [NotifyPropertyChangedFor(nameof(HasChanged))] [property: JsonIgnore]
     private bool _isSelected;
 
     [ObservableProperty] [NotifyPropertyChangedFor(nameof(HasChanged))]
@@ -32,8 +31,7 @@ public partial class ActionsPrintViewModel : ViewModelBase
     [NotifyPropertyChangedFor(nameof(HasChanged))]
     private bool _drawingExclusionIsWhiteList;
 
-    [JsonIgnore]
-    public string DrawingExclusionListTitle => DrawingExclusionIsWhiteList ? "White List" : "Black List";
+    [JsonIgnore] public string DrawingExclusionListTitle => DrawingExclusionIsWhiteList ? "White List" : "Black List";
 
     [ObservableProperty] [NotifyPropertyChangedFor(nameof(HasChanged))]
     private bool _printModels;
@@ -45,11 +43,11 @@ public partial class ActionsPrintViewModel : ViewModelBase
 
     [ObservableProperty] [NotifyPropertyChangedFor(nameof(HasChanged))]
     private string _printerProfileId = "";
-   
+
     [ObservableProperty] private PrinterProfileViewModel _printerProfile = new();
 
     [JsonIgnore]
-    public bool HasChanged => _saveState != JsonSerializer.Serialize(this);
+    public bool HasChanged => IsNewItem || (_saveState != "" && _saveState != JsonSerializer.Serialize(this));
 
     public void SetSavedState()
     {
