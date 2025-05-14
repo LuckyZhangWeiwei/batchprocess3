@@ -16,7 +16,10 @@ public partial class ActionsPageViewModel() : PageViewModel(ApplicationPageNames
         Copies = 1,
     };
 
-    [ObservableProperty] private ObservableCollection<ActionsPrintViewModel> _printList = [];
+    [ObservableProperty] [NotifyPropertyChangedFor(nameof(PrintListHasItems))]
+    private ObservableCollection<ActionsPrintViewModel> _printList = [];
+
+    public bool PrintListHasItems => PrintList.Any();
 
     [ObservableProperty] private ActionsPrintViewModel? _selectedPrintListItem;
 
@@ -58,6 +61,8 @@ public partial class ActionsPageViewModel() : PageViewModel(ApplicationPageNames
                 PrinterProfile = defaultPrinterProfile
             },
         ];
+
+        PrintList.CollectionChanged += (_, args) => OnPropertyChanged(nameof(PrintListHasItems));
 
         if (PrintList.Any())
         {
