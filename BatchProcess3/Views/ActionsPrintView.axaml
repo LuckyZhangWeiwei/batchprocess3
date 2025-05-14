@@ -37,9 +37,7 @@
                         <Grid ColumnDefinitions="*, Auto">
                             <Label
                                 Content="{Binding JobName}"
-                                Margin="0, -4"
-                                Padding="0"
-                                VerticalAlignment="Center" />
+                                FontWeight="{Binding HasChanged, Mode=OneWay, Converter={StaticResource BooleanToBoldFontConverter}}" />
                             <Button
                                 Grid.Column="1"
                                 Classes="smaller alert"
@@ -143,7 +141,7 @@
                         </Setter>
                     </Style>
                 </StackPanel.Styles>
-                <Button Content="Cancel" Classes="outline" />
+                <Button Content="Cancel" Classes="outline" Command="{Binding CancelPrintItemCommand}" />
                 <Button Content="Save" Classes="success" />
             </StackPanel>
         </Grid>

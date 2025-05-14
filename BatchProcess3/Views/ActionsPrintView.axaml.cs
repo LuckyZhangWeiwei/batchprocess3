@@ -14,7 +14,6 @@ public partial class ActionsPrintView : UserControl
     {
         if (e.AddedItems?.Count > 0 && e.AddedItems[0] is ActionsPrintViewModel viewModel)
         {
-            viewModel.SetSavedState();
             // When it is a newly created item
             if (viewModel.IsNewItem)
             {

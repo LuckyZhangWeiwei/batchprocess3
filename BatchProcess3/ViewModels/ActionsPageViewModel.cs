@@ -1,4 +1,5 @@
-﻿using System.Collections.ObjectModel;
+﻿using System;
+using System.Collections.ObjectModel;
 using BatchProcess3.Data;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -8,14 +9,13 @@ namespace BatchProcess3.ViewModels;
 
 public partial class ActionsPageViewModel() : PageViewModel(ApplicationPageNames.Actions)
 {
-    
     PrinterProfileViewModel defaultPrinterProfile = new()
     {
         Name = "(default)",
         Description = "Use all default settings",
         Copies = 1,
     };
-    
+
     [ObservableProperty] private ObservableCollection<ActionsPrintViewModel> _printList = [];
 
     [ObservableProperty] private ActionsPrintViewModel? _selectedPrintListItem;
@@ -34,7 +34,6 @@ public partial class ActionsPageViewModel() : PageViewModel(ApplicationPageNames
     [RelayCommand]
     private void FetchPrintActionsData()
     {
-       
         PrintList =
         [
             new ActionsPrintViewModel()
@@ -59,6 +58,17 @@ public partial class ActionsPageViewModel() : PageViewModel(ApplicationPageNames
                 PrinterProfile = defaultPrinterProfile
             },
         ];
+
+        if (PrintList.Any())
+        {
+            PrintList.First().IsSelected = true;
+
+            foreach (var printItem in PrintList)
+            {
+                printItem.SetSavedState();
+            }
+        }
+
         PrinterProfiles =
         [
             defaultPrinterProfile,
@@ -93,7 +103,20 @@ public partial class ActionsPageViewModel() : PageViewModel(ApplicationPageNames
     {
         if (PrintList.Count(x => x.Id == id) != 1) return;
 
-        PrintList.Remove(PrintList.Single(x => x.Id == id));
+        DeletePrintItemFromUi(id);
+    }
+
+    private void DeletePrintItemFromUi(string id)
+    {
+        var toDelIndex = PrintList.IndexOf(PrintList.First(x => x.Id == id));
+        PrintList.RemoveAt(toDelIndex);
+
+        if (toDelIndex > 0) toDelIndex--;
+
+        if (PrintList.Any())
+        {
+            PrintList[toDelIndex].IsSelected = true;
+        }
     }
 
     [RelayCommand]
@@ -101,11 +124,20 @@ public partial class ActionsPageViewModel() : PageViewModel(ApplicationPageNames
     {
         var newItem = new ActionsPrintViewModel
         {
+            Id = Guid.NewGuid().ToString("N"),
             JobName = "New Job",
             IsSelected = true,
             IsNewItem = true,
             PrinterProfile = defaultPrinterProfile
         };
         PrintList.Add(newItem);
+    }
+
+    [RelayCommand]
+    private void CancelPrintItem()
+    {
+        if (SelectedPrintListItem == null) return;
+
+        if (SelectedPrintListItem.IsNewItem) DeletePrintItemFromUi(SelectedPrintListItem.Id);
     }
 }
