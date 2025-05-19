@@ -100,8 +100,10 @@
                 </Grid>
                 <Label Grid.Row="6" Classes="h2" Content="Printer Settings" />
                 <TextBlock Grid.Row="8" Text="Selects the profiles to use for page size" Margin="0 -10 0 10" />
-                <ListBox Grid.Row="10" ItemsSource="{Binding PrinterProfiles}"
-                         SelectedItem="{Binding SelectedPrintListItem.PrinterProfile}">
+                <ListBox Grid.Row="10"
+                         ItemsSource="{Binding PrinterProfiles}"
+                         SelectedValueBinding="{Binding Id}"
+                         SelectedValue="{Binding SelectedPrintListItem.PrinterProfileId}">
                     <ListBox.ItemTemplate>
                         <DataTemplate x:DataType="vm:PrinterProfileViewModel">
                             <Grid ColumnDefinitions="*, Auto">

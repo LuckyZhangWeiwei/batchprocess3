@@ -44,8 +44,6 @@ public partial class ActionsPrintViewModel : ViewModelBase
     [ObservableProperty] [NotifyPropertyChangedFor(nameof(HasChanged))]
     private string _printerProfileId = "";
 
-    [ObservableProperty] private PrinterProfileViewModel _printerProfile = new();
-
     [JsonIgnore]
     public bool HasChanged => IsNewItem || (_saveState != "" && _saveState != JsonSerializer.Serialize(this));
 
@@ -53,5 +51,21 @@ public partial class ActionsPrintViewModel : ViewModelBase
     {
         _saveState = JsonSerializer.Serialize(this);
         OnPropertyChanged(nameof(HasChanged));
+    }
+
+    public void RestoreSavedState()
+    {
+        var savedState = JsonSerializer.Deserialize<ActionsPrintViewModel>(_saveState);
+
+        foreach (var propertyInfo in GetType().GetProperties())
+        {
+            if (!propertyInfo.CanWrite) continue;
+
+            if (propertyInfo.GetCustomAttributes(typeof(JsonIgnoreAttribute), false).GetLength(0) > 0) continue;
+
+            var originalValue = propertyInfo.GetValue(savedState);
+
+            propertyInfo.SetValue(this, originalValue);
+        }
     }
 }
