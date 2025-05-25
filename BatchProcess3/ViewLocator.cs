@@ -24,6 +24,7 @@ public class ViewLocator : IDataTemplate
 
     public bool Match(object? data)
     {
-        return data is PageViewModel;
+        return data is PageViewModel or
+            DialogViewModel;
     }
 }

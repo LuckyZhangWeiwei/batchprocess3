@@ -14,9 +14,6 @@ public partial class ActionsPrintViewModel : ViewModelBase
     [ObservableProperty] [NotifyPropertyChangedFor(nameof(HasChanged))]
     private string _jobName = "";
 
-    [ObservableProperty] [NotifyPropertyChangedFor(nameof(HasChanged))] [property: JsonIgnore]
-    private bool _isSelected;
-
     [ObservableProperty] [NotifyPropertyChangedFor(nameof(HasChanged))]
     private string _description = "";
 

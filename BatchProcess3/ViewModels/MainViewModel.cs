@@ -7,8 +7,8 @@ namespace BatchProcess3.ViewModels;
 
 public partial class MainViewModel : ViewModelBase
 {
-    private readonly PageFactory  _pageFactory;
-    
+    private readonly PageFactory _pageFactory;
+
     [ObservableProperty] private bool _sideMenuExpanded = true;
 
     [ObservableProperty]
@@ -20,6 +20,11 @@ public partial class MainViewModel : ViewModelBase
     [NotifyPropertyChangedFor(nameof(ActionsPageIsActive))]
     [NotifyPropertyChangedFor(nameof(SettingsPageIsActive))]
     private PageViewModel _currentPage;
+
+    [ObservableProperty] private DialogViewModel _currentDialog = new ConfirmDialogViewModel()
+    {
+        IsDialogOpen = true
+    };
 
     public bool HomePageIsActive => CurrentPage.PageName == ApplicationPageNames.Home;
     public bool ProcessPageIsActive => CurrentPage.PageName == ApplicationPageNames.Process;
@@ -36,11 +41,11 @@ public partial class MainViewModel : ViewModelBase
     {
         CurrentPage = new SettingsPageViewModel();
     }
-    
+
     public MainViewModel(PageFactory pageFactory)
     {
         _pageFactory = pageFactory;
-        
+
         GotToHome();
     }
 

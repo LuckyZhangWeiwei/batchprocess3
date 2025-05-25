@@ -22,12 +22,11 @@ public partial class ActionsPageViewModel() : PageViewModel(ApplicationPageNames
 
     public bool PrintListHasItems => PrintList.Any();
 
-    [ObservableProperty] private string _selectedPrintListItemId = "";
+    [ObservableProperty] [NotifyPropertyChangedFor(nameof(SelectedPrintListItem))]
+    private string _selectedPrintListItemId = "";
 
-    // public ActionsPrintViewModel? SelectedPrintListItem =>
-    //     PrintList.FirstOrDefault(f => f.Id.Equals(SelectedPrintListItemId));
-
-    [ObservableProperty] private ActionsPrintViewModel? _selectedPrintListItem;
+    public ActionsPrintViewModel? SelectedPrintListItem =>
+        PrintList.FirstOrDefault(f => f.Id.Equals(SelectedPrintListItemId));
 
     [ObservableProperty] private ObservableCollection<PrinterProfileViewModel> _printerProfiles = [];
 
@@ -43,6 +42,32 @@ public partial class ActionsPageViewModel() : PageViewModel(ApplicationPageNames
     [RelayCommand]
     private void FetchPrintActionsData()
     {
+        PrinterProfiles =
+        [
+            defaultPrinterProfile,
+            new PrinterProfileViewModel
+            {
+                Id = "1",
+                Name = "Print Landscape",
+                Description = "Prints all files in Landscape mode, 3 copies",
+                Copies = 3,
+            },
+            new PrinterProfileViewModel
+            {
+                Id = "2",
+                Name = "Print Portrait",
+                Description = "Prints all files in Portrait mode, 1 copies",
+                Copies = 1,
+            },
+            new PrinterProfileViewModel
+            {
+                Id = "3",
+                Name = "B&W A3",
+                Description = "Make all A3 prints black and white",
+                Copies = 5,
+            }
+        ];
+
         PrintList =
         [
             new ActionsPrintViewModel()
@@ -77,39 +102,13 @@ public partial class ActionsPageViewModel() : PageViewModel(ApplicationPageNames
 
         if (PrintList.Any())
         {
-            PrintList.First().IsSelected = true;
+            SelectedPrintListItemId = PrintList.First().Id;
 
             foreach (var printItem in PrintList)
             {
                 printItem.SetSavedState();
             }
         }
-
-        PrinterProfiles =
-        [
-            defaultPrinterProfile,
-            new PrinterProfileViewModel
-            {
-                Id = "1",
-                Name = "Print Landscape",
-                Description = "Prints all files in Landscape mode, 3 copies",
-                Copies = 3,
-            },
-            new PrinterProfileViewModel
-            {
-                Id = "2",
-                Name = "Print Portrait",
-                Description = "Prints all files in Portrait mode, 1 copies",
-                Copies = 1,
-            },
-            new PrinterProfileViewModel
-            {
-                Id = "3",
-                Name = "B&W A3",
-                Description = "Make all A3 prints black and white",
-                Copies = 5,
-            }
-        ];
     }
 
     protected override void OnDesignTimeConstructor()
@@ -134,7 +133,7 @@ public partial class ActionsPageViewModel() : PageViewModel(ApplicationPageNames
 
         if (PrintList.Any())
         {
-            PrintList[toDelIndex].IsSelected = true;
+            SelectedPrintListItemId = PrintList[toDelIndex].Id;
         }
     }
 
@@ -143,13 +142,13 @@ public partial class ActionsPageViewModel() : PageViewModel(ApplicationPageNames
     {
         var newItem = new ActionsPrintViewModel
         {
-            Id = Guid.NewGuid().ToString("N"),
+            Id = (PrintList.Count + 1).ToString(),
             JobName = "New Job",
-            IsSelected = true,
             IsNewItem = true,
             PrinterProfileId = "0"
         };
         PrintList.Add(newItem);
+        SelectedPrintListItemId = newItem.Id;
     }
 
     [RelayCommand]

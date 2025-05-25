@@ -1,0 +1,54 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             MinWidth="300"
+             xmlns:vm="clr-namespace:BatchProcess3.ViewModels"
+             x:DataType="vm:ConfirmDialogViewModel"
+             Foreground="{DynamicResource PrimaryForeground}"
+             Background="Transparent"
+             x:Class="BatchProcess3.Views.ConfirmDialogView">
+    <Design.DataContext>
+        <vm:ConfirmDialogViewModel />
+    </Design.DataContext>
+    <!-- main dialog window -->
+    <Border
+        Background="{DynamicResource PrimaryBackground}"
+        CornerRadius="20"
+        ClipToBounds="True"
+        Margin="10"
+        BorderBrush="{DynamicResource DefaultGradient}"
+        BorderThickness="{DynamicResource PrimaryBorderThickness}">
+        <Border.Effect>
+            <DropShadowEffect Color="{DynamicResource PrimaryBackgroundColor2}" />
+        </Border.Effect>
+        <StackPanel>
+            <!-- title -->
+            <Border
+                Background="{DynamicResource PrimaryBackgroundGradient}"
+                CornerRadius="20 20 0 0">
+                <TextBlock Text="{Binding Title}" Padding="10" FontWeight="Bold"></TextBlock>
+            </Border>
+            <!-- description -->
+            <Border Padding="20">
+                <StackPanel Spacing="20">
+                    <StackPanel Orientation="Horizontal">
+                        <Label Classes="icon" Content="{Binding IconText}" />
+                        <TextBlock TextWrapping="Wrap" Text="{Binding Message}" />
+                    </StackPanel>
+                    <!-- buttons -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+                        <Button Classes="danger outline" MinWidth="70" HorizontalContentAlignment="Center"
+                                Content="{Binding CancelText}"
+                                Command="{Binding CancelCommand}" />
+                        <Button Classes="success" MinWidth="70" HorizontalContentAlignment="Center"
+                                Content="{Binding ConfirmText}"
+                                Command="{Binding ConfirmCommand}" />
+                    </StackPanel>
+                </StackPanel>
+
+            </Border>
+        </StackPanel>
+    </Border>
+</UserControl>
