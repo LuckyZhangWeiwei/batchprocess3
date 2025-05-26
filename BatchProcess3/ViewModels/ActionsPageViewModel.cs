@@ -4,10 +4,16 @@ using BatchProcess3.Data;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Linq;
+using System.Threading.Tasks;
+using BatchProcess3.Services;
 
 namespace BatchProcess3.ViewModels;
 
-public partial class ActionsPageViewModel() : PageViewModel(ApplicationPageNames.Actions)
+public partial class ActionsPageViewModel(
+    MainViewModel mainViewModel,
+    DialogService dialogService
+)
+    : PageViewModel(ApplicationPageNames.Actions)
 {
     PrinterProfileViewModel defaultPrinterProfile = new()
     {
@@ -117,16 +123,33 @@ public partial class ActionsPageViewModel() : PageViewModel(ApplicationPageNames
     }
 
     [RelayCommand]
-    private void DeletePrintItem(string id)
+    private async Task DeletePrintItem(string id)
     {
         if (PrintList.Count(x => x.Id == id) != 1) return;
 
-        DeletePrintItemFromUi(id);
+        await DeletePrintItemFromUi(id);
     }
 
-    private void DeletePrintItemFromUi(string id)
+    private async Task DeletePrintItemFromUi(string id, bool warn = true)
     {
         var toDelIndex = PrintList.IndexOf(PrintList.First(x => x.Id == id));
+
+        if (toDelIndex == -1) return;
+
+        if (warn)
+        {
+            var confirmViewModel = new ConfirmDialogViewModel()
+            {
+                Title = $"Delete {PrintList[toDelIndex].JobName}?",
+                Message = "Are you sure you want to delete this print?",
+            };
+
+            await dialogService.ShowDialog(mainViewModel, confirmViewModel);
+
+            // ignore if we clicked cancel
+            if (!confirmViewModel.Confirmed) return;
+        }
+
         PrintList.RemoveAt(toDelIndex);
 
         if (toDelIndex > 0) toDelIndex--;
@@ -152,12 +175,12 @@ public partial class ActionsPageViewModel() : PageViewModel(ApplicationPageNames
     }
 
     [RelayCommand]
-    private void CancelPrintItem()
+    private async Task CancelPrintItem()
     {
         if (SelectedPrintListItem == null) return;
 
         if (SelectedPrintListItem.IsNewItem)
-            DeletePrintItemFromUi(SelectedPrintListItem.Id);
+            await DeletePrintItemFromUi(SelectedPrintListItem.Id, false);
         else
             SelectedPrintListItem.RestoreSavedState();
     }

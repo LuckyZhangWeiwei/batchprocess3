@@ -1,11 +1,12 @@
 ﻿using BatchProcess3.Data;
 using BatchProcess3.Factories;
+using BatchProcess3.Interfaces;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
 namespace BatchProcess3.ViewModels;
 
-public partial class MainViewModel : ViewModelBase
+public partial class MainViewModel : ViewModelBase, IDialogProvider
 {
     private readonly PageFactory _pageFactory;
 
@@ -21,10 +22,7 @@ public partial class MainViewModel : ViewModelBase
     [NotifyPropertyChangedFor(nameof(SettingsPageIsActive))]
     private PageViewModel _currentPage;
 
-    [ObservableProperty] private DialogViewModel _currentDialog = new ConfirmDialogViewModel()
-    {
-        IsDialogOpen = true
-    };
+    [ObservableProperty] private DialogViewModel _dialog;
 
     public bool HomePageIsActive => CurrentPage.PageName == ApplicationPageNames.Home;
     public bool ProcessPageIsActive => CurrentPage.PageName == ApplicationPageNames.Process;
