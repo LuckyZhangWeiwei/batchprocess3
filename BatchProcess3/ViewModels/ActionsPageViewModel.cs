@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using BatchProcess3.Data;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -183,5 +182,16 @@ public partial class ActionsPageViewModel(
             await DeletePrintItemFromUi(SelectedPrintListItem.Id, false);
         else
             SelectedPrintListItem.RestoreSavedState();
+    }
+
+    [RelayCommand]
+    private async Task AddNewPrintSettingsAsync()
+    {
+        var confirmViewModel = new PrinterSettingsViewModel
+        {
+            Title = "Printer Settings"
+        };
+        
+        await dialogService.ShowDialog(mainViewModel, confirmViewModel);
     }
 }

@@ -20,6 +20,7 @@
         <entry key="BatchProcess3/Views/MacrosPageView.axaml" value="BatchProcess3.Desktop/BatchProcess3.Desktop.csproj" />
         <entry key="BatchProcess3/Views/MainView.axaml" value="BatchProcess3.Desktop/BatchProcess3.Desktop.csproj" />
         <entry key="BatchProcess3/Views/MainWindow.axaml" value="BatchProcess3.Desktop/BatchProcess3.Desktop.csproj" />
+        <entry key="BatchProcess3/Views/PrinterSettingsView.axaml" value="BatchProcess3.Desktop/BatchProcess3.Desktop.csproj" />
         <entry key="BatchProcess3/Views/SettingsPageView.axaml" value="BatchProcess3.Desktop/BatchProcess3.Desktop.csproj" />
       </map>
     </option>
