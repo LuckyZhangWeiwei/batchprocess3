@@ -47,13 +47,19 @@
                     <TextBox Grid.Row="2" Grid.Column="2" Width="300" HorizontalAlignment="Left"
                              Text="{Binding Description}" />
                 </Grid>
-                <Grid Grid.Row="3">
-                    <!-- buttons -->
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
-                        <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
-                            <Label Content="Copies" />
-                            <NumericUpDown Value="{Binding Copies}" FormatString="0" />
-                        </StackPanel>
+
+                <!-- buttons -->
+                <Grid Grid.Row="3" ColumnDefinitions="Auto, * , 10, Auto, 10, Auto" VerticalAlignment="Bottom">
+                    <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                        <Label Content="Copies" />
+                        <NumericUpDown 
+                            Value="{Binding Copies}" 
+                            FormatString="0"
+                            Width="140"
+                            Minimum="1"
+                            Maximum="999"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="3" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
                         <Button Classes="danger outline" MinWidth="70" HorizontalContentAlignment="Center"
                                 Content="{Binding CancelText}"
                                 Command="{Binding CancelCommand}" />

@@ -4,9 +4,11 @@
     <option name="projectPerEditor">
       <map>
         <entry key="BatchProcess3/App.axaml" value="BatchProcess3.Desktop/BatchProcess3.Desktop.csproj" />
+        <entry key="BatchProcess3/Controls/ButtonSpinner.axaml" value="BatchProcess3.Desktop/BatchProcess3.Desktop.csproj" />
         <entry key="BatchProcess3/Controls/CheckBox.axaml" value="BatchProcess3.Desktop/BatchProcess3.Desktop.csproj" />
         <entry key="BatchProcess3/Controls/ComboBox.axaml" value="BatchProcess3.Desktop/BatchProcess3.Desktop.csproj" />
         <entry key="BatchProcess3/Controls/ListBoxItem.axaml" value="BatchProcess3.Desktop/BatchProcess3.Desktop.csproj" />
+        <entry key="BatchProcess3/Controls/NumericUpDown.axaml" value="BatchProcess3.Desktop/BatchProcess3.Desktop.csproj" />
         <entry key="BatchProcess3/Controls/ToggleButton.axaml" value="BatchProcess3.Desktop/BatchProcess3.Desktop.csproj" />
         <entry key="BatchProcess3/Styles/Buttons.axaml" value="BatchProcess3.Desktop/BatchProcess3.Desktop.csproj" />
         <entry key="BatchProcess3/Styles/Labels.axaml" value="BatchProcess3.Desktop/BatchProcess3.Desktop.csproj" />

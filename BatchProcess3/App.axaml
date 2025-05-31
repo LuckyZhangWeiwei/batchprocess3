@@ -29,6 +29,8 @@
                 <MergeResourceInclude Source="Controls/TabControl.axaml" />
                 <MergeResourceInclude Source="Controls/TabItem.axaml" />
                 <MergeResourceInclude Source="Controls/ToggleButton.axaml" />
+                <MergeResourceInclude Source="Controls/ButtonSpinner.axaml" />
+                <MergeResourceInclude Source="Controls/NumericUpDown.axaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
 
