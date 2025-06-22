@@ -47,31 +47,7 @@ public partial class ActionsPageViewModel(
     [RelayCommand]
     private void FetchPrintActionsData()
     {
-        PrinterProfiles =
-        [
-            defaultPrinterProfile,
-            new PrinterProfileViewModel
-            {
-                Id = "1",
-                Name = "Print Landscape",
-                Description = "Prints all files in Landscape mode, 3 copies",
-                Copies = 3,
-            },
-            new PrinterProfileViewModel
-            {
-                Id = "2",
-                Name = "Print Portrait",
-                Description = "Prints all files in Portrait mode, 1 copies",
-                Copies = 1,
-            },
-            new PrinterProfileViewModel
-            {
-                Id = "3",
-                Name = "B&W A3",
-                Description = "Make all A3 prints black and white",
-                Copies = 5,
-            }
-        ];
+        FetchPrintProfiles();
 
         PrintList =
         [
@@ -116,6 +92,36 @@ public partial class ActionsPageViewModel(
         }
     }
 
+    [RelayCommand]
+    private void FetchPrintProfiles()
+    {
+        PrinterProfiles =
+        [
+            defaultPrinterProfile,
+            new PrinterProfileViewModel
+            {
+                Id = "1",
+                Name = "Print Landscape",
+                Description = "Prints all files in Landscape mode, 3 copies",
+                Copies = 3,
+            },
+            new PrinterProfileViewModel
+            {
+                Id = "2",
+                Name = "Print Portrait",
+                Description = "Prints all files in Portrait mode, 1 copies",
+                Copies = 1,
+            },
+            new PrinterProfileViewModel
+            {
+                Id = "3",
+                Name = "B&W A3",
+                Description = "Make all A3 prints black and white",
+                Copies = 5,
+            }
+        ];
+    }
+
     protected override void OnDesignTimeConstructor()
     {
         FetchPrintActionsData();
@@ -129,6 +135,17 @@ public partial class ActionsPageViewModel(
         await DeletePrintItemFromUi(id);
     }
 
+    public async Task DeletePrintSettingsCommand(string id)
+    {
+        if (PrinterProfiles.Count(x => x.Id == id) != 1) return;
+
+        await DeletePrintProfileFromUiAsync(id, true);
+    }
+
+    public async Task EditPrintSettingsCommand(string id)
+    {
+    }
+
     private async Task DeletePrintItemFromUi(string id, bool warn = true)
     {
         var toDelIndex = PrintList.IndexOf(PrintList.First(x => x.Id == id));
@@ -139,8 +156,8 @@ public partial class ActionsPageViewModel(
         {
             var confirmViewModel = new ConfirmDialogViewModel()
             {
-                Title = $"Delete {PrintList[toDelIndex].JobName}?",
-                Message = "Are you sure you want to delete this print?",
+                Title = "Delete Print Item ?",
+                Message = $"Are you sure you want to delete {PrintList[toDelIndex].JobName}?",
             };
 
             await dialogService.ShowDialog(mainViewModel, confirmViewModel);
@@ -157,6 +174,34 @@ public partial class ActionsPageViewModel(
         {
             SelectedPrintListItemId = PrintList[toDelIndex].Id;
         }
+    }
+
+    private async Task DeletePrintProfileFromUiAsync(string id, bool warn = true)
+    {
+        var toDelIndex = PrinterProfiles.IndexOf(PrinterProfiles.First(x => x.Id == id));
+
+        if (toDelIndex == -1) return;
+
+        if (warn)
+        {
+            var confirmViewModel = new ConfirmDialogViewModel()
+            {
+                Title = "Delete Print Profile?",
+                Message = $"Are you sure you want to delete {PrinterProfiles[toDelIndex].Name}?",
+            };
+
+            await dialogService.ShowDialog(mainViewModel, confirmViewModel);
+
+            // ignore if we clicked cancel
+            if (!confirmViewModel.Confirmed) return;
+        }
+
+        PrinterProfiles.RemoveAt(toDelIndex);
+
+        if (toDelIndex > 0) toDelIndex--;
+
+        if (PrinterProfiles.Any())
+            SelectedPrintListItem!.PrinterProfileId = PrinterProfiles[toDelIndex].Id;
     }
 
     [RelayCommand]
@@ -191,7 +236,7 @@ public partial class ActionsPageViewModel(
         {
             Title = "Printer Settings"
         };
-        
+
         await dialogService.ShowDialog(mainViewModel, confirmViewModel);
     }
 }
