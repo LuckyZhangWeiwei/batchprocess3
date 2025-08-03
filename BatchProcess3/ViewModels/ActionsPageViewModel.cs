@@ -14,7 +14,7 @@ public partial class ActionsPageViewModel(
 )
     : PageViewModel(ApplicationPageNames.Actions)
 {
-    PrinterProfileViewModel defaultPrinterProfile = new()
+    PrintProfileViewModel _defaultPrintProfile = new()
     {
         Id = "0",
         Name = "(default)",
@@ -33,7 +33,7 @@ public partial class ActionsPageViewModel(
     public ActionsPrintViewModel? SelectedPrintListItem =>
         PrintList.FirstOrDefault(f => f.Id.Equals(SelectedPrintListItemId));
 
-    [ObservableProperty] private ObservableCollection<PrinterProfileViewModel> _printerProfiles = [];
+    [ObservableProperty] private ObservableCollection<PrintProfileViewModel> _printerProfiles = [];
 
     [RelayCommand]
     public void RefreshActionsPage(ActionsTabNames tabName)
@@ -95,24 +95,25 @@ public partial class ActionsPageViewModel(
     [RelayCommand]
     private void FetchPrintProfiles()
     {
+        // todo pull from db
         PrinterProfiles =
         [
-            defaultPrinterProfile,
-            new PrinterProfileViewModel
+            _defaultPrintProfile,
+            new PrintProfileViewModel
             {
                 Id = "1",
                 Name = "Print Landscape",
                 Description = "Prints all files in Landscape mode, 3 copies",
                 Copies = 3,
             },
-            new PrinterProfileViewModel
+            new PrintProfileViewModel
             {
                 Id = "2",
                 Name = "Print Portrait",
                 Description = "Prints all files in Portrait mode, 1 copies",
                 Copies = 1,
             },
-            new PrinterProfileViewModel
+            new PrintProfileViewModel
             {
                 Id = "3",
                 Name = "B&W A3",
@@ -135,15 +136,44 @@ public partial class ActionsPageViewModel(
         await DeletePrintItemFromUi(id);
     }
 
-    public async Task DeletePrintSettingsCommand(string id)
+    [RelayCommand]
+    private async Task DeletePrintSettingsAsync(string id)
     {
         if (PrinterProfiles.Count(x => x.Id == id) != 1) return;
 
+        // todo: delete from db, the re-fetch to update UI
+        // 1 .delete from db
+        // 2. FetchPrintProfiles();
         await DeletePrintProfileFromUiAsync(id, true);
     }
 
-    public async Task EditPrintSettingsCommand(string id)
+    [RelayCommand]
+    private async Task EditPrintSettingsAsync(string id)
     {
+        // TODO: Pass this logic to a service that handles database etc...
+
+        var profileViewModel = PrinterProfiles.FirstOrDefault(f => f.Id == id);
+
+        if (profileViewModel == null)
+            // TODO: Throw/warn?
+            return;
+
+        // Copy view model
+        var copiedProfileViewModel = new PrintProfileViewModel();
+        copiedProfileViewModel.RestoreState(profileViewModel.GetState());
+
+        // InjectPrinterDetails(copiedProfileViewModel);
+
+        await dialogService.ShowDialog(mainViewModel, copiedProfileViewModel);
+
+        // Ignore if we clicked cancel
+        if (!copiedProfileViewModel.Confirmed)
+            return;
+
+        // TODO: Database stuff
+
+        // Commit copied view model back
+        profileViewModel.RestoreState(copiedProfileViewModel.GetState());
     }
 
     private async Task DeletePrintItemFromUi(string id, bool warn = true)
@@ -158,6 +188,7 @@ public partial class ActionsPageViewModel(
             {
                 Title = "Delete Print Item ?",
                 Message = $"Are you sure you want to delete {PrintList[toDelIndex].JobName}?",
+                DialogWidth = 500
             };
 
             await dialogService.ShowDialog(mainViewModel, confirmViewModel);
@@ -186,8 +217,9 @@ public partial class ActionsPageViewModel(
         {
             var confirmViewModel = new ConfirmDialogViewModel()
             {
-                Title = "Delete Print Profile?",
-                Message = $"Are you sure you want to delete {PrinterProfiles[toDelIndex].Name}?",
+                Title = $"Delete {PrinterProfiles[toDelIndex].Name}?",
+                Message = $"Are you sure you want to delete {PrinterProfiles[toDelIndex].Name} - this print?",
+                DialogWidth = 500
             };
 
             await dialogService.ShowDialog(mainViewModel, confirmViewModel);
@@ -232,11 +264,23 @@ public partial class ActionsPageViewModel(
     [RelayCommand]
     private async Task AddNewPrintSettingsAsync()
     {
-        var confirmViewModel = new PrinterSettingsViewModel
+        var confirmViewModel = new PrintProfileViewModel()
         {
-            Title = "Printer Settings"
+            Title = "New Print Settings",
+            Message = "Are you sure you want to add a new print settings ?",
+            DialogWidth = 500
         };
 
+        confirmViewModel.RestoreState(confirmViewModel.GetState());
+
+        // InjectPrinterDetails(confirmViewModel);
+
         await dialogService.ShowDialog(mainViewModel, confirmViewModel);
+
+        // Ignore if we clicked cancel
+        if (!confirmViewModel.Confirmed)
+            return;
+
+        PrinterProfiles.Add(confirmViewModel);
     }
 }

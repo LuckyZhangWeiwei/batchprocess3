@@ -5,12 +5,12 @@
              mc:Ignorable="d"
              MinWidth="300"
              xmlns:vm="clr-namespace:BatchProcess3.ViewModels"
-             x:DataType="vm:PrinterSettingsViewModel"
+             x:DataType="vm:PrintProfileViewModel"
              Foreground="{DynamicResource PrimaryForeground}"
              Background="Transparent"
-             x:Class="BatchProcess3.Views.PrinterSettingsView">
+             x:Class="BatchProcess3.Views.PrintProfileView">
     <Design.DataContext>
-        <vm:PrinterSettingsViewModel />
+        <vm:PrintProfileViewModel />
     </Design.DataContext>
     <!-- main dialog window -->
     <Border

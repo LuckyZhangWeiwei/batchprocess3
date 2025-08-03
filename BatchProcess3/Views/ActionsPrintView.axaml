@@ -108,14 +108,14 @@
                          SelectedValueBinding="{Binding Id}"
                          SelectedValue="{Binding SelectedPrintListItem.PrinterProfileId}">
                     <ListBox.ItemTemplate>
-                        <DataTemplate x:DataType="vm:PrinterProfileViewModel">
+                        <DataTemplate x:DataType="vm:PrintProfileViewModel">
                             <Grid ColumnDefinitions="*, 10, Auto, 10, Auto">
                                 <StackPanel Grid.Column="0">
                                     <Label
                                         Content="{Binding Name}" />
                                     <TextBlock TextWrapping="Wrap" Text="{Binding Description}" />
                                 </StackPanel>
-                                
+
                                 <Button
                                     Grid.Column="2"
                                     Classes="smaller alert"
@@ -124,9 +124,9 @@
                                     IsVisible="{Binding $parent[ListBoxItem].IsSelected}"
                                     Command="{Binding $parent[ListBox].((vm:ActionsPageViewModel)DataContext).EditPrintSettingsCommand}"
                                     CommandParameter="{Binding Id}">
-                                    <Label Classes="icon-only icon-outline" Content="&#xe3b2;"/>
+                                    <Label Classes="icon-only icon-outline" Content="&#xe3b2;" />
                                 </Button>
-                                
+
                                 <Button
                                     Grid.Column="4"
                                     Classes="smaller danger"
@@ -135,7 +135,7 @@
                                     IsVisible="{Binding $parent[ListBoxItem].IsSelected}"
                                     Command="{Binding $parent[ListBox].((vm:ActionsPageViewModel)DataContext).DeletePrintSettingsCommand}"
                                     CommandParameter="{Binding Id}">
-                                    <Label Classes="icon-only icon-outline" Content="&#xe4a6;"/>
+                                    <Label Classes="icon-only icon-outline" Content="&#xe4a6;" />
                                 </Button>
                             </Grid>
 
